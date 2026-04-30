@@ -1,0 +1,346 @@
+/* --- मुख्य Navbar कंटेनर --- */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* ३ भाग व्यवस्थित विभागले जातील */
+  align-items: center;
+  padding: 15px 5%;
+  /* Glassmorphism Effect (काचेसारखा इफेक्ट) */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  
+  /* पेज स्क्रोल केल्यावर Navbar वरती चिकटून राहील */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* --- १. लोगो सेक्शन --- */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo-container h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.animated-logo {
+  font-size: 32px;
+  color: #ff9900;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* --- २. मध्यभाग: लिंक्स --- */
+.nav-links {
+  display: flex;
+  gap: 35px; /* लिंक्स मध्ये छान अंतर */
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-size: 16px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s;
+}
+
+/* माऊस नेल्यावर आणि Active पेजवर कलर बदलेल */
+.nav-links a:hover, .nav-links a.active {
+  color: #ff9900;
+}
+
+/* भारी Underline ॲनिमेशन */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -6px;
+  left: 0;
+  background-color: #ff9900;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+  width: 100%; /* माऊस नेल्यावर लाईन पूर्ण दिसेल */
+}
+
+/* --- ३. उजवी बाजू: बटण आणि कार्ट --- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Sign Out बटण (प्रीमियम स्टाईल) */
+.logout-btn {
+  background-color: #fff4e6; /* हलका केशरी बॅकग्राउंड */
+  color: #ff9900;
+  border: 1px solid #ff9900;
+  padding: 10px 20px;
+  border-radius: 30px; /* गोल बटण */
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #ff9900;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 153, 0, 0.3);
+}
+
+/* Cart आयकॉन कंटेनर */
+.cart-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f7f6;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cart-icon-container:hover {
+  background: #2c3e50; /* माऊस नेल्यावर डार्क निळा होईल */
+  color: #fff;
+  transform: scale(1.1) rotate(-5deg); /* थोडा झूम आणि क्रॉस होईल */
+}
+
+.cart-icon {
+  font-size: 20px;
+}
+
+/* --- मोबाईल व्ह्यू --- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+    gap: 20px;
+  }
+  .nav-actions {
+    width: 100%;
+    justify-content: space-evenly; /* मोबाईलवर व्यवस्थित दिसेल */
+  }
+}
+
+/* फक्त कार्ट आयकॉनची सिम्पल स्टाईल */
+.cart-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.cart-icon {
+  font-size: 28px; /* आयकॉन थोडा मोठा केला जेणेकरून स्पष्ट दिसेल */
+  color: #ff9900; /* फक्त आयकॉनचा रंग केशरी (Orange) केला */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* माऊस नेल्यावर फक्त थोडा डार्क होईल आणि हलका झूम होईल */
+.cart-icon-container:hover .cart-icon {
+  color: #2c3e50; /* माऊस नेल्यावर डार्क निळा होईल */
+  transform: scale(1.1);
+}
+
+
+/* इनिशियल लेटर अवतार स्टाईल */
+.user-initial-avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #ff9900, #ff5e00);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  border: 2px solid white;
+  box-shadow: 0 4px 10px rgba(255, 153, 0, 0.3);
+  cursor: pointer;
+  
+  /* ॲनिमेशन: हलका पल्स इफेक्ट */
+  animation: pulseAvatar 2s infinite ease-in-out;
+  transition: all 0.3s ease;
+}
+
+.user-initial-avatar:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 15px rgba(255, 153, 0, 0.5);
+}
+
+@keyframes pulseAvatar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ॲक्शन्स मधलं अंतर नीट करण्यासाठी */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* बटन्स मधलं अंतर */
+}
+
+/* --- प्रोफाईल रॅपर (Dropdown Position साठी) --- */
+.profile-wrapper {
+  position: relative;
+}
+
+/* --- प्रोफाईल ड्रॉपडाऊन कार्ड --- */
+.profile-dropdown {
+  position: absolute;
+  top: 65px;
+  right: 0;
+  width: 280px; 
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  z-index: 1000;
+  border: 1px solid rgba(0,0,0,0.05);
+  animation: dropdownFade 0.3s ease-out;
+}
+
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- हेडर सेक्शन (फोटो आणि ईमेल) --- */
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+}
+
+.large-avatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #ff9900, #ff5e00);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  flex-shrink: 0; /* गोल आकार चपटा होऊ नये म्हणून */
+}
+
+.user-details {
+  overflow: hidden;
+  text-align: left;
+}
+
+.user-details h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.user-details p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #f0f0f0;
+  margin: 15px 0;
+}
+
+/* --- मेनू बटन्स लेआऊट (Side by Side) --- */
+.dropdown-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex; 
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dropdown-menu li {
+  flex: 1;
+  padding: 12px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f9fafb;
+  transition: all 0.2s ease-in-out;
+}
+
+.menu-icon {
+  font-size: 20px;
+}
+
+/* --- १. Edit Profile (Yellow/Orange Theme) --- */
+.dropdown-menu li:first-child {
+  color: #ff9900 !important;
+}
+
+.dropdown-menu li:first-child:hover {
+  background: #fff5e6 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 153, 0, 0.15);
+}
+
+/* --- २. Sign Out (Red Theme) --- */
+.logout-item {
+  color: #ef4444 !important;
+}
+
+.logout-item:hover {
+  background: #fef2f2 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(239, 68, 68, 0.15);
+}
+
+/* --- मोबाईल रिस्पॉन्सिव्ह --- */
+@media (max-width: 480px) {
+  .profile-dropdown {
+    right: -50px; /* मोबाईलवर सेंटरला आणण्यासाठी */
+    width: 260px;
+  }
+}

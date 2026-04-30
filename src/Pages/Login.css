@@ -1,0 +1,182 @@
+/* --- संपूर्ण पेज (Animated Background) --- */
+.animated-login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  /* एक फ्रेश आणि हलका ग्रेडियंट बॅकग्राउंड */
+  background: linear-gradient(135deg, #fff7e6 0%, #e8f5e9 100%);
+  overflow: hidden; /* आयकॉन्स स्क्रीनबाहेर जाऊ नयेत */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- फ्लोटिंग आयकॉन्स कंटेनर --- */
+.floating-background {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; /* यावरून क्लिक्स पास होतील */
+  z-index: 1;
+}
+
+.float-item {
+  position: absolute;
+  font-size: 50px;
+  opacity: 0.6;
+  /* होम पेजसारखंच ॲनिमेशन */
+  animation: floatAround 8s ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+/* प्रत्येकाची जागा आणि स्पीड */
+.i-1 { top: 10%; left: 10%; animation-duration: 7s; font-size: 60px; }
+.i-2 { top: 20%; right: 15%; animation-duration: 9s; }
+.i-3 { bottom: 15%; left: 20%; animation-duration: 8s; font-size: 70px; }
+.i-4 { bottom: 30%; right: 10%; animation-duration: 6s; }
+.i-5 { top: 50%; left: 5%; animation-duration: 10s; font-size: 45px; }
+.i-6 { top: 15%; left: 50%; animation-duration: 11s; }
+.i-7 { bottom: 10%; right: 40%; animation-duration: 9s; font-size: 55px; }
+.i-8 { top: 60%; right: 5%; animation-duration: 7s; }
+
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(20deg); }
+}
+
+/* --- लॉगिन कार्ड (Wrapper & Card) --- */
+.login-card-wrapper {
+  position: relative;
+  z-index: 10; /* बॅकग्राउंडच्या वर */
+  padding: 20px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.fun-login-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 30px;
+  border-radius: 30px; /* खूप गोल कोपरे (Friendly Look) */
+  /* मऊ आणि मोठी सावली */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(0,0,0,0.05);
+  text-align: center;
+  border: 2px solid white;
+  transition: transform 0.3s ease;
+}
+
+.fun-login-card:hover {
+    transform: translateY(-5px); /* कार्ड वर येईल */
+}
+
+/* हेडर */
+.login-header h1 {
+  font-size: 2.2rem; color: #333; font-weight: 800; margin-bottom: 10px;
+}
+.brand-highlight { color: #ff9900; font-weight: 900; }
+.login-header p { color: #666; font-size: 1.1rem; margin-bottom: 30px; }
+
+/* --- फन इनपुट फिल्ड्स --- */
+.fun-input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+.input-icon {
+  position: absolute; top: 50%; left: 20px; transform: translateY(-50%);
+  color: #aaa; font-size: 18px; transition: color 0.3s;
+}
+.fun-input-group input {
+  width: 100%; padding: 16px 20px 16px 50px;
+  border: 3px solid #f0f2f5; /* जाड बॉर्डर */
+  background-color: #f9fafa;
+  border-radius: 50px; /* गोल इनपुट्स */
+  font-size: 16px; color: #333; transition: all 0.3s;
+}
+/* फोकस केल्यावर केशरी ग्लो */
+.fun-input-group input:focus {
+  border-color: #ff9900; background: white; outline: none;
+  box-shadow: 0 0 0 5px rgba(255, 153, 0, 0.15);
+}
+.fun-input-group input:focus + .input-icon { color: #ff9900; }
+
+/* एक्स्ट्रा ऑप्शन्स */
+.form-extras {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 25px; font-size: 14px; color: #666; padding: 0 10px;
+}
+.remember-box { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.remember-box input { accent-color: #ff9900; width: 16px; height: 16px; }
+.forgot-link { color: #ff9900; text-decoration: none; font-weight: 700; }
+
+/* --- फन बटण (Bouncy Button) --- */
+.fun-login-btn {
+  width: 100%; padding: 16px; border: none; border-radius: 50px;
+  background: #ff9900; color: white;
+  font-size: 20px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 153, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* बाऊन्स इफेक्ट */
+}
+.fun-login-btn:hover {
+  background: #e68a00;
+  transform: translateY(-3px) scale(1.02); /* थोडं वर आणि मोठं होईल */
+  box-shadow: 0 15px 35px rgba(255, 153, 0, 0.5);
+}
+.fun-login-btn:active { transform: scale(0.95); } /* क्लिक केल्यावर दाबल्यासारखं */
+
+/* फुटर */
+.signup-note { margin-top: 25px; color: #666; }
+.signup-note a { color: #27ae60; font-weight: 800; text-decoration: none; }
+.signup-note a:hover { text-decoration: underline; }
+
+
+/* सक्सेस कार्ड पॉप-अप ॲनिमेशन */
+.success-card-pop {
+    animation: cardPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    border: 3px solid #27ae60 !important; /* हिरवी बॉर्डर */
+}
+
+@keyframes cardPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* हिरवा चेक आयकॉन ॲनिमेशन */
+.success-icon-box {
+    margin-bottom: 20px;
+}
+
+.check-icon-animate {
+    font-size: 80px;
+    color: #27ae60;
+    animation: checkBounce 0.8s ease;
+}
+
+@keyframes checkBounce {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.success-btn {
+    background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+    margin-top: 20px;
+}
+
+.confetti-mini {
+    font-size: 24px;
+    margin-top: 20px;
+    letter-spacing: 10px;
+}
+
+/* सायनअप कार्ड थोडे मोठे दिसावे म्हणून */
+.signup-card-animate {
+    width: 100%;
+    max-width: 500px; /* फॉर्मची रुंदी थोडी वाढवली */
+    padding: 30px;
+}
+
+/* मोबाईलवर फर्स्ट आणि लास्ट नेम खाली-वर दिसण्यासाठी */
+@media (max-width: 480px) {
+    .fun-form div[style*="display: flex"] {
+        flex-direction: column;
+        gap: 0 !important;
+    }
+}

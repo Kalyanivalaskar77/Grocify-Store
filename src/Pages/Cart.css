@@ -1,0 +1,318 @@
+/* --- मुख्य पेज --- */
+.fun-cart-page {
+  padding: 40px 5%;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- १. रिकामी कार्ट (Empty Cart) --- */
+.fun-empty-cart {
+  text-align: center;
+  padding-top: 80px;
+}
+.floating-bag {
+  position: relative; display: inline-block;
+  animation: floatBag 4s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+.empty-icon { font-size: 100px; color: #d1d5db; }
+.sad-face { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 35px; }
+.fun-empty-cart h2 { color: #374151; font-size: 2.2rem; margin-bottom: 10px; font-weight: 800; }
+.fun-empty-cart p { color: #6b7280; font-size: 1.1rem; margin-bottom: 30px; }
+
+@keyframes floatBag {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* --- सामान्य बाउन्सी बटण (Universal Button Theme) --- */
+.fun-btn {
+  display: inline-block; padding: 16px 30px; border: none; border-radius: 50px;
+  background: #ff9900; color: white; font-size: 1.1rem; font-weight: 800;
+  text-decoration: none; cursor: pointer; text-align: center;
+  box-shadow: 0 10px 20px rgba(255, 153, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.bounce-btn:hover {
+  background: #e68a00; transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(255, 153, 0, 0.4);
+}
+.bounce-btn:active { transform: scale(0.95); }
+
+/* --- २. कार्ट लेआऊट (Cart Items) --- */
+.fun-cart-layout { display: flex; gap: 40px; align-items: flex-start; max-width: 1200px; margin: 0 auto; }
+.fun-items-section { flex: 2; }
+.fun-summary-section { flex: 1; position: sticky; top: 100px; }
+
+/* हेडर */
+.cart-header-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cart-header-title h2 { font-size: 2rem; color: #111827; font-weight: 800; margin: 0; }
+.item-count { background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+
+/* सिंगल आयटम कार्ड */
+.cart-items-wrapper { display: flex; flex-direction: column; gap: 20px; }
+.fun-cart-item {
+  display: flex; align-items: center; background: white; padding: 20px;
+  border-radius: 24px; gap: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.03); border: 2px solid transparent; transition: 0.3s;
+}
+.fun-cart-item:hover { transform: translateY(-5px); border-color: rgba(255, 153, 0, 0.3); box-shadow: 0 15px 30px rgba(255,153,0,0.1); }
+
+/* आयटम माहिती */
+.item-img-box { width: 90px; height: 90px; background: #f9fafb; border-radius: 16px; padding: 10px; display: flex; justify-content: center; align-items: center; }
+.item-img-box img { width: 100%; height: 100%; object-fit: contain; transition: 0.3s; }
+.fun-cart-item:hover .item-img-box img { transform: scale(1.1); }
+
+.item-info { flex: 2; }
+.item-info h3 { margin: 0 0 5px; font-size: 1.2rem; color: #1f2937; font-weight: 700; }
+.cat-tag { margin: 0 0 8px; font-size: 0.85rem; color: #6b7280; background: #f3f4f6; display: inline-block; padding: 3px 10px; border-radius: 10px; }
+.price-tag { display: block; font-weight: 800; color: #ff9900; font-size: 1.1rem; }
+
+/* + / - बटन्स (Pill Shape) */
+.fun-qty-controls {
+  display: flex; align-items: center; background: #f3f4f6; border-radius: 30px; padding: 5px; gap: 10px;
+}
+.fun-qty-controls button {
+  background: white; border: none; width: 32px; height: 32px; border-radius: 50%;
+  cursor: pointer; display: flex; justify-content: center; align-items: center; color: #374151;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s;
+}
+.fun-qty-controls button:hover { background: #ff9900; color: white; transform: scale(1.1); }
+.qty-num { font-weight: 800; width: 20px; text-align: center; color: #111827; }
+
+.item-total-price { flex: 1; text-align: right; font-weight: 800; font-size: 1.3rem; color: #111827; }
+
+/* डिलीट बटण */
+.fun-delete-btn {
+  background: #fef2f2; color: #ef4444; border: none; width: 45px; height: 45px;
+  border-radius: 50%; cursor: pointer; font-size: 18px; transition: 0.3s;
+}
+.fun-delete-btn:hover { background: #ef4444; color: white; transform: rotate(15deg) scale(1.1); }
+
+/* --- ३. समरी कार्ड (Order Summary) --- */
+.fun-summary-section h3 { font-size: 1.5rem; margin-bottom: 20px; color: #111827; }
+.summary-card { background: white; padding: 25px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.04); margin-bottom: 20px; }
+.sum-row { display: flex; justify-content: space-between; margin-bottom: 15px; color: #4b5563; font-size: 1.1rem; font-weight: 600; }
+.delivery { color: #374151; }
+.bike-icon { color: #ff9900; margin-right: 5px; }
+.free-tag { color: #10b981; font-weight: 800; background: #d1fae5; padding: 4px 10px; border-radius: 10px; }
+.dashed-line { border: none; border-top: 2px dashed #e5e7eb; margin: 20px 0; }
+.grand-total { font-size: 1.5rem; color: #111827; font-weight: 900; margin-bottom: 0; }
+.proceed-btn { width: 100%; font-size: 1.2rem; }
+
+/* --- ४. चेकआउट फॉर्म (Login Page सारखा) --- */
+.fun-checkout-container { max-width: 650px; margin: 0 auto; animation: popIn 0.4s ease-out; }
+.back-link { background: none; border: none; color: #ff9900; font-weight: 800; font-size: 1.1rem; cursor: pointer; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+.back-link:hover { transform: translateX(-5px); }
+
+.checkout-glass-card {
+  background: rgba(255, 255, 255, 0.9); padding: 40px; border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08); text-align: center;
+}
+.checkout-glass-card h2 { font-size: 2.2rem; color: #111827; margin-bottom: 5px; font-weight: 800; }
+.checkout-sub { color: #6b7280; margin-bottom: 30px; font-size: 1rem; }
+
+/* इनपुट्स (Login theme) */
+.fun-checkout-form { text-align: left; }
+.form-row { display: flex; gap: 15px; }
+.form-row .fun-input-group { flex: 1; }
+.fun-input-group { position: relative; margin-bottom: 20px; }
+.fun-input-group .input-icon { position: absolute; top: 50%; left: 20px; transform: translateY(-50%); color: #9ca3af; transition: 0.3s; }
+.fun-input-group input, .fun-input-group select {
+  width: 100%; padding: 16px 20px 16px 50px; border: 3px solid #f3f4f6;
+  background-color: #f9fafb; border-radius: 50px; font-size: 1rem; font-family: inherit; color: #111827; transition: 0.3s;
+}
+.fun-input-group input:focus, .fun-input-group select:focus {
+  border-color: #ff9900; background: white; outline: none; box-shadow: 0 0 0 4px rgba(255, 153, 0, 0.15);
+}
+.fun-input-group input:focus + .input-icon { color: #ff9900; }
+/* Select dropdown साठी थोडं कस्टमायझेशन */
+.select-group select { padding-left: 20px; cursor: pointer; } 
+.place-order-btn { width: 100%; margin-top: 10px; font-size: 1.2rem; }
+
+/* --- ५. सक्सेस ॲनिमेशन (Party) --- */
+.fun-success-container { text-align: center; margin-top: 50px; position: relative; }
+.success-content { background: white; padding: 50px; border-radius: 40px; display: inline-block; box-shadow: 0 20px 50px rgba(0,0,0,0.08); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; z-index: 10; }
+.huge-check { font-size: 90px; color: #10b981; margin-bottom: 20px; animation: scaleIn 0.5s ease-out 0.2s both; }
+.success-content h2 { font-size: 2.5rem; color: #111827; margin-bottom: 10px; font-weight: 800; }
+.success-content p { color: #6b7280; font-size: 1.1rem; margin-bottom: 30px; max-width: 400px; line-height: 1.5; }
+
+/* उडणारे ईमोजी */
+.party-emojis { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.p-emoji { position: absolute; font-size: 40px; animation: floatUp 3s ease-out forwards; opacity: 0; }
+.p-1 { left: 20%; top: 50%; animation-delay: 0.1s; }
+.p-2 { right: 20%; top: 60%; font-size: 50px; animation-delay: 0.3s; }
+.p-3 { left: 40%; top: 70%; animation-delay: 0.5s; }
+.p-4 { right: 40%; top: 40%; font-size: 45px; animation-delay: 0.2s; }
+
+@keyframes popIn { 0% { opacity: 0; transform: translateY(30px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes scaleIn { 0% { transform: scale(0) rotate(-20deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.5); } 100% { opacity: 0; transform: translateY(-150px) scale(1.5); } }
+
+/* --- Mobile View --- */
+@media (max-width: 768px) {
+  .fun-cart-layout { flex-direction: column; }
+  .fun-cart-item { flex-direction: column; text-align: center; }
+  .item-img-box { width: 120px; height: 120px; margin: 0 auto; }
+  .item-total-price { text-align: center; margin: 10px 0; }
+  .form-row { flex-direction: column; gap: 0; }
+}
+
+
+
+
+/* --- मुख्य पेज --- */
+.fun-cart-page {
+  padding: 40px 5%;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden; /* आयकॉन्स बाहेर जाऊ नयेत */
+}
+
+/* --- महत्वाचे: सर्व मुख्य कंटेट बॅकग्राउंडच्या वर दिसण्यासाठी --- */
+.fun-empty-cart, 
+.fun-cart-layout, 
+.fun-checkout-container, 
+.fun-success-container {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- नवीन ॲनिमेटेड बॅकग्राउंड --- */
+.cart-floating-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cart-float-item {
+  position: absolute;
+  font-size: 45px;
+  opacity: 0.15; /* फिकट रंग */
+  animation: floatGrocery 10s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+}
+
+.cf-1 { top: 5%; left: 5%; animation-duration: 8s; font-size: 55px; }
+.cf-2 { top: 15%; right: 8%; animation-duration: 12s; font-size: 65px; }
+.cf-3 { top: 40%; left: 8%; animation-duration: 9s; font-size: 50px; }
+.cf-4 { top: 60%; right: 5%; animation-duration: 11s; font-size: 60px; }
+.cf-5 { bottom: 10%; left: 12%; animation-duration: 10s; font-size: 70px; }
+.cf-6 { bottom: 20%; right: 15%; animation-duration: 14s; font-size: 45px; }
+.cf-7 { top: 50%; left: 50%; animation-duration: 13s; font-size: 50px; }
+.cf-8 { top: 80%; right: 40%; animation-duration: 9s; font-size: 55px; }
+
+@keyframes floatGrocery {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+/* --- १. रिकामी कार्ट (Empty Cart) --- */
+.fun-empty-cart { text-align: center; padding-top: 80px; }
+.floating-bag { position: relative; display: inline-block; animation: floatBag 4s ease-in-out infinite; margin-bottom: 20px; }
+.empty-icon { font-size: 100px; color: #d1d5db; }
+.sad-face { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 35px; }
+.fun-empty-cart h2 { color: #374151; font-size: 2.2rem; margin-bottom: 10px; font-weight: 800; }
+.fun-empty-cart p { color: #6b7280; font-size: 1.1rem; margin-bottom: 30px; }
+
+@keyframes floatBag { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+/* --- सामान्य बाउन्सी बटण --- */
+.fun-btn {
+  display: inline-block; padding: 16px 30px; border: none; border-radius: 50px;
+  background: #ff9900; color: white; font-size: 1.1rem; font-weight: 800;
+  text-decoration: none; cursor: pointer; text-align: center;
+  box-shadow: 0 10px 20px rgba(255, 153, 0, 0.3); transition: all 0.3s ease;
+}
+.bounce-btn:hover { background: #e68a00; transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 30px rgba(255, 153, 0, 0.4); }
+.bounce-btn:active { transform: scale(0.95); }
+
+/* --- २. कार्ट लेआऊट (Cart Items) --- */
+.fun-cart-layout { display: flex; gap: 40px; align-items: flex-start; max-width: 1200px; margin: 0 auto; }
+.fun-items-section { flex: 2; }
+.fun-summary-section { flex: 1; position: sticky; top: 100px; }
+
+.cart-header-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cart-header-title h2 { font-size: 2rem; color: #111827; font-weight: 800; margin: 0; }
+.item-count { background: #e5e7eb; color: #374151; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+
+.cart-items-wrapper { display: flex; flex-direction: column; gap: 20px; }
+.fun-cart-item { display: flex; align-items: center; background: rgba(255,255,255,0.9); padding: 20px; border-radius: 24px; gap: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.03); border: 2px solid transparent; transition: 0.3s; backdrop-filter: blur(10px); }
+.fun-cart-item:hover { transform: translateY(-5px); border-color: rgba(255, 153, 0, 0.3); box-shadow: 0 15px 30px rgba(255,153,0,0.1); }
+
+.item-img-box { width: 90px; height: 90px; background: #f9fafb; border-radius: 16px; padding: 10px; display: flex; justify-content: center; align-items: center; }
+.item-img-box img { width: 100%; height: 100%; object-fit: contain; transition: 0.3s; }
+.fun-cart-item:hover .item-img-box img { transform: scale(1.1); }
+
+.item-info { flex: 2; }
+.item-info h3 { margin: 0 0 5px; font-size: 1.2rem; color: #1f2937; font-weight: 700; }
+.cat-tag { margin: 0 0 8px; font-size: 0.85rem; color: #6b7280; background: #f3f4f6; display: inline-block; padding: 3px 10px; border-radius: 10px; }
+.price-tag { display: block; font-weight: 800; color: #ff9900; font-size: 1.1rem; }
+
+.fun-qty-controls { display: flex; align-items: center; background: #f3f4f6; border-radius: 30px; padding: 5px; gap: 10px; }
+.fun-qty-controls button { background: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; color: #374151; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s; }
+.fun-qty-controls button:hover { background: #ff9900; color: white; transform: scale(1.1); }
+.qty-num { font-weight: 800; width: 20px; text-align: center; color: #111827; }
+
+.item-total-price { flex: 1; text-align: right; font-weight: 800; font-size: 1.3rem; color: #111827; }
+.fun-delete-btn { background: #fef2f2; color: #ef4444; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 18px; transition: 0.3s; }
+.fun-delete-btn:hover { background: #ef4444; color: white; transform: rotate(15deg) scale(1.1); }
+
+/* --- ३. समरी कार्ड (Order Summary) --- */
+.fun-summary-section h3 { font-size: 1.5rem; margin-bottom: 20px; color: #111827; }
+.summary-card { background: rgba(255,255,255,0.9); padding: 25px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.04); margin-bottom: 20px; backdrop-filter: blur(10px); }
+.sum-row { display: flex; justify-content: space-between; margin-bottom: 15px; color: #4b5563; font-size: 1.1rem; font-weight: 600; }
+.delivery { color: #374151; }
+.bike-icon { color: #ff9900; margin-right: 5px; }
+.free-tag { color: #10b981; font-weight: 800; background: #d1fae5; padding: 4px 10px; border-radius: 10px; }
+.dashed-line { border: none; border-top: 2px dashed #e5e7eb; margin: 20px 0; }
+.grand-total { font-size: 1.5rem; color: #111827; font-weight: 900; margin-bottom: 0; }
+.proceed-btn { width: 100%; font-size: 1.2rem; }
+
+/* --- ४. चेकआउट फॉर्म --- */
+.fun-checkout-container { max-width: 650px; margin: 0 auto; animation: popIn 0.4s ease-out; }
+.back-link { background: none; border: none; color: #ff9900; font-weight: 800; font-size: 1.1rem; cursor: pointer; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+.back-link:hover { transform: translateX(-5px); }
+.checkout-glass-card { background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.08); text-align: center; backdrop-filter: blur(10px); }
+.checkout-glass-card h2 { font-size: 2.2rem; color: #111827; margin-bottom: 5px; font-weight: 800; }
+.checkout-sub { color: #6b7280; margin-bottom: 30px; font-size: 1rem; }
+.fun-checkout-form { text-align: left; }
+.form-row { display: flex; gap: 15px; }
+.form-row .fun-input-group { flex: 1; }
+.fun-input-group { position: relative; margin-bottom: 20px; }
+.fun-input-group .input-icon { position: absolute; top: 50%; left: 20px; transform: translateY(-50%); color: #9ca3af; transition: 0.3s; }
+.fun-input-group input, .fun-input-group select { width: 100%; padding: 16px 20px 16px 50px; border: 3px solid #f3f4f6; background-color: #f9fafb; border-radius: 50px; font-size: 1rem; font-family: inherit; color: #111827; transition: 0.3s; }
+.fun-input-group input:focus, .fun-input-group select:focus { border-color: #ff9900; background: white; outline: none; box-shadow: 0 0 0 4px rgba(255, 153, 0, 0.15); }
+.fun-input-group input:focus + .input-icon { color: #ff9900; }
+.select-group select { padding-left: 20px; cursor: pointer; } 
+.place-order-btn { width: 100%; margin-top: 10px; font-size: 1.2rem; }
+
+/* --- ५. सक्सेस ॲनिमेशन (Party) --- */
+.fun-success-container { text-align: center; margin-top: 50px; position: relative; }
+.success-content { background: white; padding: 50px; border-radius: 40px; display: inline-block; box-shadow: 0 20px 50px rgba(0,0,0,0.08); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; z-index: 10; }
+.huge-check { font-size: 90px; color: #10b981; margin-bottom: 20px; animation: scaleIn 0.5s ease-out 0.2s both; }
+.success-content h2 { font-size: 2.5rem; color: #111827; margin-bottom: 10px; font-weight: 800; }
+.success-content p { color: #6b7280; font-size: 1.1rem; margin-bottom: 30px; max-width: 400px; line-height: 1.5; }
+.party-emojis { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.p-emoji { position: absolute; font-size: 40px; animation: floatUp 3s ease-out forwards; opacity: 0; }
+.p-1 { left: 20%; top: 50%; animation-delay: 0.1s; }
+.p-2 { right: 20%; top: 60%; font-size: 50px; animation-delay: 0.3s; }
+.p-3 { left: 40%; top: 70%; animation-delay: 0.5s; }
+.p-4 { right: 40%; top: 40%; font-size: 45px; animation-delay: 0.2s; }
+
+@keyframes popIn { 0% { opacity: 0; transform: translateY(30px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes scaleIn { 0% { transform: scale(0) rotate(-20deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.5); } 100% { opacity: 0; transform: translateY(-150px) scale(1.5); } }
+
+/* --- Mobile View --- */
+@media (max-width: 768px) {
+  .fun-cart-layout { flex-direction: column; }
+  .fun-cart-item { flex-direction: column; text-align: center; }
+  .item-img-box { width: 120px; height: 120px; margin: 0 auto; }
+  .item-total-price { text-align: center; margin: 10px 0; }
+  .form-row { flex-direction: column; gap: 0; }
+}

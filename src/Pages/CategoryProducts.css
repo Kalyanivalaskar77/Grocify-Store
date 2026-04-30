@@ -1,0 +1,97 @@
+.category-page-wrapper {
+  padding: 20px 5%;
+  min-height: 80vh;
+}
+
+/* --- आकर्षक डायनॅमिक बॅनर --- */
+.category-banner {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden; /* आयकॉन्स बॅनरच्या बाहेर जाऊ नयेत */
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  /* डीफॉल्ट बॅकग्राउंड */
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+}
+
+/* कॅटेगरीनुसार बॅनरचा रंग बदलेल */
+.banner-fruits { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+.banner-vegetables { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+.banner-dairy { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); }
+.banner-meat { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+
+/* बॅनर मधला मजकूर */
+.banner-content {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 20px 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+
+.category-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #2c3e50;
+  margin: 0;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+}
+
+.category-subtitle {
+  font-size: 1.2rem;
+  color: #555;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* --- हवेत तरंगणारे कॅटेगरी ईमोजी (Floating Emojis) --- */
+.floating-emojis {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; /* आयकॉन्सवर क्लिक होणार नाही */
+}
+
+.cat-emoji {
+  position: absolute;
+  font-size: 45px;
+  opacity: 0.8;
+  animation: floatEmoji 5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+/* प्रत्येकाची वेगळी जागा आणि उडी मारण्याची वेळ */
+.ce-1 { top: 15%; left: 10%; animation-duration: 4s; font-size: 55px; }
+.ce-2 { top: 60%; left: 20%; animation-duration: 6s; animation-delay: 1s; }
+.ce-3 { top: 10%; right: 15%; animation-duration: 5.5s; font-size: 60px; }
+.ce-4 { top: 65%; right: 25%; animation-duration: 7s; animation-delay: 0.5s; }
+.ce-5 { top: 40%; left: 5%; animation-duration: 4.5s; font-size: 40px; }
+.ce-6 { top: 30%; right: 5%; animation-duration: 6.5s; animation-delay: 1.5s; font-size: 50px; }
+
+@keyframes floatEmoji {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* --- इतर स्टाईल --- */
+.loading-spinner, .no-products {
+  text-align: center;
+  margin-top: 50px;
+  color: #777;
+}
+
+/* मोबाईल व्ह्यू */
+@media (max-width: 768px) {
+  .category-banner { height: 200px; }
+  .category-title { font-size: 2.5rem; }
+  .category-subtitle { font-size: 1rem; }
+  .cat-emoji { font-size: 35px; }
+}

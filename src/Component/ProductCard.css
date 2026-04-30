@@ -1,0 +1,123 @@
+/* मुख्य कार्ड डिझाईन */
+.product-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* हलकी सावली */
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  margin: 15px;
+  border: 1px solid #f0f0f0;
+}
+
+/* माऊस कार्डवर नेल्यावर (Hover Effect) */
+.product-card:hover {
+  transform: translateY(-8px); /* कार्ड थोडं वर येईल */
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15); /* सावली गडद होईल */
+}
+
+/* इमेजचा बॉक्स */
+.img-container {
+  position: relative;
+  width: 100%;
+  height: 200px; /* सर्व इमेजेस समान उंचीच्या दिसतील */
+  overflow: hidden;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* इमेज डिझाईन */
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* इमेज कापली जाणार नाही */
+  padding: 10px;
+  transition: transform 0.4s ease;
+}
+
+/* माऊस नेल्यावर इमेज थोडी झूम (Zoom) होईल */
+.product-card:hover .product-image {
+  transform: scale(1.1);
+}
+
+/* कॅटेगरीचा टॅग (उदा. Fruits, Dairy) */
+.category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #ff6b6b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* माहितीचा बॉक्स */
+.product-details {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* प्रॉडक्टचे नाव */
+.product-title {
+  font-size: 18px;
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* नाव मोठं असेल तर पुढे ... दिसेल */
+}
+
+/* रेटिंग डिझाईन */
+.rating {
+  font-size: 14px;
+  color: #f39c12;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+/* किंमत */
+.price-row {
+  margin-bottom: 15px;
+  margin-top: auto; /* बटन आणि किंमत नेहमी तळाला राहील */
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 800;
+  color: #27ae60; /* डार्क हिरवा रंग */
+}
+
+/* Add to Cart बटन */
+.add-to-cart-btn {
+  width: 100%;
+  background-color: #ff9900; /* ॲमेझॉन सारखा कलर */
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e68a00;
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.95); /* बटन दाबल्यावर थोडं लहान होईल (Click Effect) */
+}

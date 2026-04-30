@@ -1,0 +1,151 @@
+/* मुख्य पेज कंटेनर */
+.all-categories-page {
+  padding: 50px 5%;
+  min-height: 80vh;
+  background-color: #fcfcfc;
+}
+
+/* हेडर डिझाईन */
+.categories-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.categories-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.highlight {
+  color: #ff9900;
+}
+
+.categories-header p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* --- ग्रिड लेआऊट (Grid) --- */
+.categories-grid {
+  display: grid;
+  /* स्क्रीनच्या साईझनुसार कार्ड्स आपोआप ऍडजस्ट होतील */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- सिंगल कॅटेगरी कार्ड (Card) --- */
+.cat-main-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 24px;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* खास बाउन्स इफेक्ट */
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+/* वेगवेगळे हलके (Pastel) रंग */
+.bg-fruits { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); }
+.bg-vegetables { background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%); }
+.bg-dairy { background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); }
+.bg-meat { background: linear-gradient(135deg, #fbe9e7 0%, #ffccbc 100%); }
+
+/* कार्डवर माऊस नेल्यावर (Hover) */
+.cat-main-card:hover {
+  transform: translateY(-12px); /* कार्ड वर येईल */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- ईमोजी / आयकॉन --- */
+.cat-icon-wrapper {
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease;
+}
+
+.cat-big-icon {
+  font-size: 65px;
+  /* आयकॉन सतत हळूवार हलेल (Floating) */
+  animation: floatIcon 4s ease-in-out infinite;
+}
+
+/* कार्डवर माऊस नेल्यावर आयकॉन झूम होईल */
+.cat-main-card:hover .cat-icon-wrapper {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* --- कार्डमधील माहिती --- */
+.cat-card-info h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.cat-card-info p {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+/* --- Explore बटन --- */
+.explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #ff9900;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+/* कार्डवर Hover केल्यावर बटणाचा रंग बदलेल */
+.cat-main-card:hover .explore-btn {
+  background: #ff9900;
+  color: white;
+}
+
+.explore-btn .arrow {
+  transition: transform 0.3s ease;
+}
+
+.cat-main-card:hover .explore-btn .arrow {
+  transform: translateX(5px);
+}
+
+/* मोबाईल व्ह्यू */
+@media (max-width: 768px) {
+  .categories-header h1 { font-size: 2.2rem; }
+  .cat-main-card { padding: 30px 15px; }
+  .cat-big-icon { font-size: 55px; }
+  .cat-icon-wrapper { width: 100px; height: 100px; }
+}

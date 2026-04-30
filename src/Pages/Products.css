@@ -1,0 +1,112 @@
+.products-page-container {
+  position: relative;
+  min-height: 100vh;
+  background: #fdfdfd;
+  overflow-x: hidden;
+  padding-bottom: 50px;
+}
+
+/* --- Floating Animation Logic (आता अधिक स्पष्ट दिसेल) --- */
+.product-bg-animation {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.p-float {
+  position: absolute;
+  font-size: 35px; /* साईज थोडी वाढवली */
+  opacity: 0.25;  /* ओपॅसिटी वाढवली जेणेकरून ईमोजी दिसतील */
+  animation: floatProduct 6s infinite ease-in-out;
+}
+
+.p-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.p-float:nth-child(2) { top: 40%; left: 85%; animation-delay: 1s; }
+.p-float:nth-child(3) { top: 70%; left: 10%; animation-delay: 2s; }
+.p-float:nth-child(4) { top: 25%; left: 70%; animation-delay: 3s; }
+.p-float:nth-child(5) { top: 60%; left: 45%; animation-delay: 1.5s; }
+.p-float:nth-child(6) { top: 85%; left: 80%; animation-delay: 2.5s; }
+
+@keyframes floatProduct {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-35px) rotate(25deg); }
+}
+
+/* --- Hero Section & Curvy Header (उंची कमी केली आहे) --- */
+.products-hero-section {
+  background: linear-gradient(135deg, #ff9900, #ff5e00);
+  padding: 50px 20px; /* उंची कमी करण्यासाठी पॅडिंग १०० वरून ५० केले */
+  text-align: center;
+  color: white;
+  border-bottom-left-radius: 50% 30px;
+  border-bottom-right-radius: 50% 30px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hero-content h1 { 
+  font-size: 38px; /* फॉन्ट साईड थोडी कमी केली */
+  font-weight: 800; 
+  margin-bottom: 5px; 
+}
+
+.hero-content p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* --- Search Bar Styling --- */
+.search-box-container {
+  margin-top: 15px;
+}
+
+.main-search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 25px;
+  border-radius: 40px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.main-search-input:focus {
+  transform: scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* --- Products Layout --- */
+.products-container-wrapper {
+  position: relative;
+  z-index: 20;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.section-title {
+  text-align: center;
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.products-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 0 20px;
+}
+
+.search-loader, .no-data-found {
+  text-align: center;
+  grid-column: 1 / -1;
+  font-size: 18px;
+  color: #666;
+  margin-top: 40px;
+}

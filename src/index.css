@@ -1,0 +1,690 @@
+/* ---------- GLOBAL ---------- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f6fa;
+    line-height: 1.6;
+    font-size: 18px; /* <--- फॉन्ट साईझ वाढवली आहे ज्यामुळे झूम करावे लागणार नाही */
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    width: 100%; /* <--- हा महत्वाचा बदल, ज्यामुळे कंटेंट मधेच जमा होणार नाही */
+    background: #131921;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%; /* स्क्रीनच्या दोन्ही बाजूंना सुरक्षित जागा राहील */
+    
+}
+
+.navbar h2 {
+    color: #ff9900;
+    font-size: 28px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 18px;
+    transition: 0.3s;
+    margin-left: 15px;
+}
+
+.navbar a:hover {
+    color: #ff9900;
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.main-layout {
+    width: 90%;          /* <--- स्क्रीनची ९०% जागा घेईल */
+    max-width: 1500px;   /* <--- मोठ्या स्क्रीनवर छान दिसेल */
+    margin: 0 auto;    
+    display: flex;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+/* ---------- CONTENT ---------- */
+.content {
+    flex: 1;
+    width: 100%;
+}
+
+/* ---------- CART SIDEBAR ---------- */
+.cart-sidebar {
+    width: 320px;
+    background: white;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: max-content; 
+    position: sticky;
+    top: 30px;
+    border-radius: 10px;
+}
+
+.cart-sidebar h2 {
+    color: #131921;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f5f6fa;
+    padding-bottom: 12px;
+    font-size: 24px;
+}
+
+.cart-sidebar button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+/* ---------- SEARCH & FILTER ---------- */
+.search-bar {
+    padding: 12px 15px;
+    width: 300px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-right: 15px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.category-filter {
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+/* ---------- PRODUCTS GRID ---------- */
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+    gap: 30px;
+    width: 100%;
+}
+
+/* ---------- PRODUCT CARD ---------- */
+/* ---------- PRODUCTS GRID ---------- */
+/* Grid ऐवजी Flex वापरले आहे, ज्यामुळे कार्ड स्ट्रेच होणार नाही */
+.products-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    justify-content: flex-start; /* प्रॉडक्ट्स डावीकडून एका रांगेत येतील */
+}
+
+/* ---------- PRODUCT CARD ---------- */
+.product-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #efefef;
+    
+    /* --- फिक्स साईझ (Fixed Width) --- */
+    width: 280px; /* यामुळे कार्ड 280px पेक्षा अजिबात मोठे होणार नाही */
+    flex-shrink: 0; /* स्क्रीन लहान झाली तरी कार्ड दबणार नाही */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    color: #333;
+    font-size: 20px;
+}
+
+.product-card p {
+    color: #333;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.rating {
+    color: gold;
+    margin: 5px 0 15px;
+    font-size: 18px;
+
+}
+
+/* ---------- ADD TO CART BUTTON ---------- */
+.product-card button {
+    background: #ff9900;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: #e68a00;
+}
+
+.added-btn {
+    background: #27ae60 !important;
+    color: white;
+}
+
+/* ---------- CART PAGE ---------- */
+.cart-page {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 50px 0;
+}
+
+.cart-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.cart-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 1px solid #efefef;
+}
+
+.cart-card button {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.cart-card button:hover {
+    background: #ff6b81;
+}
+
+.cart-total {
+    margin-top: 30px;
+    color: #ff9900;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ---------- LOGIN PAGE ---------- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.login-form {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    width: 400px;
+    text-align: center;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 16px;
+}
+
+.login-form input:focus {
+    border-color: #ff9900;
+}
+
+.login-form button {
+    background: #ff9900;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* ---------- HOME PAGE ---------- */
+.hero {
+    background: #f8f8f8;
+    padding: 80px 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #131921;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #555;
+    font-size: 20px;
+}
+
+.shop-btn {
+    margin-top: 30px;
+    background: #ff9900;
+    border: none;
+    padding: 15px 35px;
+    color: white;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ---------- FEATURES ---------- */
+.features {
+    width: 90%;
+    max-width: 1500px;
+    margin: 50px auto 70px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    width: 280px;
+    text-align: center;
+    border: 1px solid #efefef;
+}
+.feature-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+    width: 100%;
+    height:50%;
+    background: #131921;
+    color: white;
+    text-align: center;
+    padding: 30px 8%;
+    margin-top: 1700px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.footer-links p {
+    cursor: pointer;
+    color: #ccc;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+.footer-links p:hover {
+    color: #ff9900;
+}
+
+/* ---------- ORDER SUCCESS ---------- */
+.order-success {
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 28px;
+    color: #333;
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* ---------- CATEGORIES PAGE ---------- */
+
+.categories-content {
+    text-align: center;
+}
+
+.categories-title {
+    margin-bottom: 40px;
+    color: #131921;
+    font-size: 32px;
+}
+
+.categories-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.category-link {
+    text-decoration: none;
+}
+
+.category-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    width: 280px;
+    text-align: center;
+    border: 1px solid #efefef;
+    overflow: hidden; /* हे इमेजला कार्डच्या बाहेर जाऊ देत नाही */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.category-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover; /* इमेज स्ट्रेच होऊ नये म्हणून */
+}
+
+.category-name {
+    padding: 15px;
+    color: #333;
+    margin: 0;
+    font-size: 22px;
+}
+
+
+
+/* ---------- HOME PAGE STYLES ---------- */
+
+.home-container {
+    width: 100%;
+}
+
+/* Hero Section with Overlay */
+.hero-section {
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* इमेजवर काळा पारदर्शक पडदा */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    color: white;
+    padding: 20px;
+    max-width: 800px;
+}
+
+.home-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.home-sub {
+    font-size: 20px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.shop-now-btn {
+    background: #ff9900;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.shop-now-btn:hover {
+    background: #e68a00;
+    transform: scale(1.05);
+}
+
+/* Features Section */
+.home-features {
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 10%;
+    background: white;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    text-align: center;
+    max-width: 250px;
+}
+
+.feature-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature-item h3 {
+    font-size: 22px;
+    color: #131921;
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .home-title { font-size: 32px; }
+    .hero-section { height: 400px; }
+    .home-features { padding: 40px 5%; }
+}
+
+/* ---------- LOGIN PAGE STYLES ---------- */
+
+.login-wrapper {
+    width: 100%;
+    min-height: 85vh; /* हे कार्डला स्क्रीनच्या मध्यभागी उंचीनुसार ठेवते */
+    display: flex; /* फ्लेक्सबॉक्स सुरू केला */
+    align-items: center; /* उभी (Vertical) सेंटरिंग */
+    justify-content: center; /* आडवी (Horizontal) सेंटरिंग */
+    background: #f8f9fa;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    color: #131921;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.login-header p {
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.login-form .input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.login-form .input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.login-form .input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #edeff2;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s;
+    outline: none;
+}
+
+.login-form .input-group input:focus {
+    border-color: #ff9900;
+    box-shadow: 0 0 8px rgba(255, 153, 0, 0.2);
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+    color: #7f8c8d;
+}
+
+.login-options a {
+    color: #ff9900;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #ff9900;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-submit-btn:hover {
+    background: #e68a00;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 153, 0, 0.3);
+}
+
+.error-msg {
+    background: #fff0f0;
+    color: #e74c3c;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    border-left: 4px solid #e74c3c;
+}
+
+.login-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.login-footer a {
+    color: #ff9900;
+    text-decoration: none;
+    font-weight: bold;
+}
+.products-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+
+
+
